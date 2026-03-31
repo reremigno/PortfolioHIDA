@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIDA Oral Bac — Préparation du Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e17;
+  --cream: #fffdf7;
+  --gold: #f4c534;
+  --orange: #f46a1f;
+  --blue: #1a54a8;
+  --blue-light: #e8f0fb;
+  --green: #2ecc71;
+  --red: #c0392b;
+  --gray: #8a8a9a;
+  --soft: #f4f3ee;
+  --card-bg: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ══ HEADER ══ */
+header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 3px 12px rgba(0,0,0,.35);
+}
+.hdr-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  line-height: 1;
+  flex: 1;
+}
+.hdr-logo span { color: var(--cream); }
+.hdr-badge {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: .72rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.hdr-save {
+  font-size: .7rem;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hdr-btn-clear {
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: .7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hdr-btn-saveas {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: .7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hdr-btn-saveas:hover { background: #0d3a80; }
+
+/* ══ PROGRESS BAR ══ */
+.progress-wrap {
+  background: #1e1e2e;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-bar { flex:1; height:7px; background:#3a3a5a; border-radius:99px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--orange)); border-radius:99px; transition:width .5s ease; width:0%; }
+.progress-label { color:var(--cream); font-size:.75rem; font-weight:700; white-space:nowrap; }
+
+/* ══ STEP NAV ══ */
+.step-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 14px;
+  background: #1e1e2e;
+}
+.dot {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 7px;
+  font-size:.76rem; font-weight:700;
+  background:#3a3a5a; color:#aaa;
+  cursor:pointer; transition:all .2s;
+  border:2px solid transparent; white-space:nowrap; user-select:none;
+}
+.dot .dot-num {
+  background:#555; color:#ccc; border-radius:50%;
+  width:19px; height:19px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.65rem; flex-shrink:0;
+}
+.dot:hover { background:#4a4a6a; color:white; }
+.dot.active { background:var(--gold); color:var(--ink); border-color:var(--orange); }
+.dot.active .dot-num { background:var(--orange); color:white; }
+.dot.done { background:#1e4d2e; color:var(--green); border-color:#2ecc71; }
+.dot.done .dot-num { background:var(--green); color:white; }
+
+/* ══ MAIN ══ */
+main { max-width: 820px; margin: 0 auto; padding: 26px 18px 100px; }
+
+/* ══ STEP CARD ══ */
+.step-card { display:none; animation:fadeSlide .3s ease; }
+.step-card.active { display:block; }
+@keyframes fadeSlide { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.step-header { display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+.step-num { font-family:'Bebas Neue',sans-serif; font-size:3.2rem; line-height:1; color:var(--gold); min-width:50px; }
+.step-title { flex:1; }
+.step-title h2 { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:.5px; line-height:1.1; }
+.step-title p { color:var(--gray); font-size:.84rem; margin-top:4px; line-height:1.4; }
+.step-icon { font-size:2.2rem; }
+
+/* ══ TIP / WARN ══ */
+.tip { background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 10px 10px 0; padding:11px 15px; font-size:.83rem; line-height:1.55; margin-bottom:18px; color:#1a3a6a; }
+.tip strong { color:var(--blue); }
+.warn { background:#fff5e6; border-left:4px solid var(--orange); border-radius:0 10px 10px 0; padding:11px 15px; font-size:.83rem; line-height:1.55; margin-bottom:18px; color:#7a3a00; }
+
+/* ══ FORM ══ */
+label { display:block; font-weight:700; font-size:.84rem; margin-bottom:6px; color:var(--ink); }
+label .req { color:var(--orange); }
+textarea, input[type=text], select {
+  width:100%; font-family:'Nunito',sans-serif; font-size:.88rem;
+  padding:10px 13px; border:2px solid #ddd; border-radius:10px;
+  background:var(--card-bg); color:var(--ink); transition:border-color .2s; resize:vertical;
+}
+textarea:focus, input:focus, select:focus { outline:none; border-color:var(--blue); }
+textarea { min-height:78px; }
+.field-group { margin-bottom:16px; }
+.field-hint { font-size:.74rem; color:var(--gray); margin-top:4px; }
+
+/* ══ OEUVRE CARD ══ */
+.oeuvre-card { background:var(--card-bg); border:2px solid #e8e8e8; border-radius:14px; padding:16px; margin-bottom:14px; }
+.oeuvre-card:hover { border-color:var(--blue); }
+.oeuvre-num { font-family:'Bebas Neue',sans-serif; font-size:1.05rem; color:var(--blue); margin-bottom:10px; display:flex; align-items:center; gap:7px; }
+.oeuvre-num span { background:var(--blue); color:white; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:.78rem; }
+.oeuvre-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+@media(max-width:500px){.oeuvre-grid{grid-template-columns:1fr}}
+.oeuvre-grid .full { grid-column:1/-1; }
+
+/* ══ VOCAB ══ */
+.vocab-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }
+.vtag { background:var(--ink); color:var(--cream); padding:4px 11px; border-radius:20px; font-size:.76rem; font-weight:700; cursor:pointer; transition:background .2s; user-select:none; }
+.vtag:hover { background:var(--blue); }
+.vtag.selected { background:var(--gold); color:var(--ink); }
+.vocab-input-wrap { display:flex; gap:7px; }
+.vocab-input-wrap input { flex:1; }
+.vocab-input-wrap button { background:var(--blue); color:white; border:none; border-radius:10px; padding:0 14px; font-weight:700; cursor:pointer; font-size:.88rem; }
+
+/* ══ PLAN ══ */
+.plan-part { background:var(--card-bg); border:2px solid #e8e8e8; border-radius:14px; padding:15px; margin-bottom:12px; }
+.plan-part h4 { font-size:.88rem; color:var(--blue); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+.time-badge { background:var(--orange); color:white; font-size:.66rem; font-weight:900; padding:2px 7px; border-radius:20px; }
+
+/* ══ QUESTION CARD ══ */
+.question-card { background:var(--card-bg); border:2px solid #e8e8e8; border-radius:12px; padding:13px 15px; margin-bottom:11px; }
+.question-card h4 { font-size:.82rem; color:var(--gray); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px; }
+.question-card p { font-size:.88rem; font-style:italic; color:#333; margin-bottom:7px; }
+
+/* ══ AUTO-EVAL ══ */
+.eval-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+.eval-table th { background:var(--ink); color:var(--cream); padding:8px 12px; font-size:.77rem; text-align:left; }
+.eval-table tr:nth-child(even) { background:#f8f8f2; }
+.eval-table td { padding:9px 12px; border-bottom:1px solid #eee; vertical-align:middle; }
+.eval-table td:last-child { text-align:center; }
+.stars { display:flex; gap:4px; justify-content:center; }
+.star { font-size:1.25rem; cursor:pointer; opacity:.25; transition:opacity .15s; }
+.star.lit { opacity:1; }
+
+/* ══ RECAP ══ */
+.recap-block { background:var(--card-bg); border:2px solid #e8e8e8; border-radius:14px; padding:18px; margin-bottom:16px; }
+.recap-block h3 { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; color:var(--blue); margin-bottom:10px; border-bottom:2px solid var(--blue-light); padding-bottom:7px; }
+.recap-row { display:flex; font-size:.84rem; padding:5px 0; border-bottom:1px dashed #eee; gap:7px; }
+.recap-row .rl { font-weight:700; min-width:138px; color:var(--gray); }
+.recap-row .rv { flex:1; color:var(--ink); }
+
+/* ══ TIMER PREP ══ */
+.timer-display { text-align:center; font-family:'Bebas Neue',sans-serif; font-size:4.5rem; color:var(--ink); letter-spacing:4px; line-height:1; margin:14px 0 7px; }
+.timer-label { text-align:center; font-size:.78rem; color:var(--gray); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; }
+.timer-btns { display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; }
+
+/* ══ CHECKLIST ══ */
+.checklist { list-style:none; }
+.checklist li { display:flex; align-items:flex-start; gap:9px; padding:7px 0; border-bottom:1px solid #f0f0f0; font-size:.87rem; }
+.checklist li input[type=checkbox] { width:17px; height:17px; margin-top:1px; accent-color:var(--green); flex-shrink:0; }
+
+/* ══ DEV TABLEAU ══ */
+.dev-oeuvre-block { background:var(--card-bg); border:2px solid #e0e8f8; border-radius:14px; margin-bottom:18px; overflow:hidden; }
+.dev-oeuvre-header { background:var(--blue); color:white; padding:9px 15px; font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:.5px; display:flex; align-items:center; gap:9px; }
+.dev-oeuvre-header .dev-cartel { font-family:'Nunito',sans-serif; font-size:.76rem; font-weight:700; opacity:.85; font-style:italic; }
+.dev-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.dev-table tr { border-bottom:1px solid #eef0f8; }
+.dev-table tr:last-child { border-bottom:none; }
+.dev-table td { padding:0; vertical-align:top; }
+.dev-label { background:#f4f6fc; font-weight:700; color:var(--blue); padding:9px 12px; width:185px; min-width:155px; border-right:2px solid #e0e8f8; line-height:1.35; }
+.dev-label .dev-amorce { display:block; font-weight:400; color:var(--gray); font-size:.73rem; font-style:italic; margin-top:3px; line-height:1.3; }
+.dev-table textarea { border:none; border-radius:0; padding:9px 12px; min-height:58px; font-size:.82rem; background:transparent; resize:vertical; }
+.dev-table textarea:focus { background:#fffdf7; outline:none; }
+.dev-prob-row .dev-label { background:#fffbea; color:var(--orange); border-right-color:var(--gold); }
+.dev-prob-row textarea { background:#fffdf0; }
+@media(max-width:500px){.dev-label{width:115px;min-width:95px;font-size:.73rem}}
+
+/* ══ BUTTONS ══ */
+.btn-row { display:flex; gap:9px; margin-top:26px; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; gap:5px; padding:11px 22px; border-radius:11px; font-family:'Nunito',sans-serif; font-weight:900; font-size:.93rem; cursor:pointer; border:none; transition:all .2s; }
+.btn-primary { background:var(--ink); color:var(--gold); }
+.btn-primary:hover { background:var(--blue); color:white; transform:translateY(-2px); }
+.btn-secondary { background:#eee; color:var(--ink); }
+.btn-secondary:hover { background:#ddd; }
+.btn-success { background:var(--green); color:white; }
+.btn-print { background:var(--orange); color:white; }
+.btn-print:hover { background:#c0390f; }
+.btn-download { background:var(--blue); color:white; }
+.btn-download:hover { background:#0d3a80; }
+.btn-saveas { background:var(--blue); color:white; }
+.btn-saveas:hover { background:#0d3a80; transform:translateY(-2px); }
+
+/* ══ VALIDATION ══ */
+.field-error { border-color: var(--red) !important; }
+.validation-msg { color: var(--red); font-size:.78rem; font-weight:700; margin-top:5px; display:none; }
+.validation-msg.show { display:block; }
+
+/* ══ FLASH CARDS ══ */
+#flashcardModal {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.85); align-items: center; justify-content: center;
+}
+#flashcardModal.open { display: flex; }
+.fc-box {
+  background: var(--card-bg); border-radius: 20px; padding: 28px 24px;
+  max-width: 480px; width: 92%; text-align: center; position: relative;
+}
+.fc-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); }
+.fc-progress { color: var(--gray); font-size: .78rem; margin-bottom: 10px; }
+.fc-card {
+  background: var(--ink); color: var(--cream); border-radius: 14px;
+  min-height: 140px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 20px;
+  cursor: pointer; transition: transform .15s; margin-bottom: 14px;
+  border: 2px solid var(--gold);
+}
+.fc-card:hover { transform: scale(1.02); }
+.fc-card .fc-oeuvre { font-size: .72rem; color: var(--gold); margin-bottom: 6px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+.fc-card .fc-front { font-size: 1rem; font-weight: 700; }
+.fc-card .fc-back { display: none; font-size: .88rem; color: #aef5c7; margin-top: 8px; line-height: 1.5; }
+.fc-card.flipped .fc-front { display: none; }
+.fc-card.flipped .fc-back { display: block; }
+.fc-hint { font-size: .75rem; color: var(--gray); margin-bottom: 12px; }
+.fc-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.fc-btn-ok { background: var(--green); color: white; border: none; border-radius: 10px; padding: 9px 20px; font-weight: 700; cursor: pointer; }
+.fc-btn-nok { background: var(--red); color: white; border: none; border-radius: 10px; padding: 9px 20px; font-weight: 700; cursor: pointer; }
+.fc-btn-flip { background: var(--blue); color: white; border: none; border-radius: 10px; padding: 9px 20px; font-weight: 700; cursor: pointer; }
+.fc-score { font-size: .82rem; color: var(--gray); margin-top: 10px; }
+.btn-flashcard {
+  background: linear-gradient(135deg, #8e44ad, #6c3483);
+  color: white; border: none; border-radius: 12px; padding: 10px 20px;
+  font-family: 'Bebas Neue',sans-serif; font-size: 1rem; letter-spacing: .5px;
+  cursor: pointer; transition: opacity .2s;
+}
+.btn-flashcard:hover { opacity: .85; }
+
+/* ══ FICHE MEMO ══ */
+#ficheModal {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.85); align-items: flex-start; justify-content: center;
+  overflow-y: auto; padding: 20px;
+}
+#ficheModal.open { display: flex; }
+.fiche-box {
+  background: white; border-radius: 16px; padding: 24px;
+  max-width: 640px; width: 100%; position: relative; color: #111;
+}
+.fiche-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #666; }
+.fiche-title { font-family: 'Bebas Neue',sans-serif; font-size: 1.6rem; color: var(--blue); margin-bottom: 16px; border-bottom: 3px solid var(--gold); padding-bottom: 8px; }
+.fiche-oeuvre { margin-bottom: 18px; }
+.fiche-oeuvre h4 { font-size: .95rem; color: var(--orange); font-weight: 900; margin-bottom: 6px; }
+.fiche-row { display: flex; gap: 8px; margin-bottom: 5px; font-size: .84rem; }
+.fiche-label { font-weight: 700; min-width: 120px; color: var(--blue); flex-shrink: 0; }
+.fiche-val { color: #333; line-height: 1.4; }
+.fiche-print-btn { background: var(--ink); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-weight: 700; cursor: pointer; margin-top: 14px; }
+.fiche-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.fiche-tab { background: #eee; border: none; border-radius: 8px; padding: 6px 14px; font-size: .8rem; cursor: pointer; font-weight: 700; }
+.fiche-tab.active { background: var(--blue); color: white; }
+.fiche-page { display: none; }
+.fiche-page.active { display: block; }
+.btn-fiche {
+  background: linear-gradient(135deg, var(--orange), #e05010);
+  color: white; border: none; border-radius: 12px; padding: 10px 20px;
+  font-family: 'Bebas Neue',sans-serif; font-size: 1rem; letter-spacing: .5px;
+  cursor: pointer; transition: opacity .2s;
+}
+.btn-fiche:hover { opacity: .85; }
+
+/* ══ SAVE AS MODAL ══ */
+#saveAsModal {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.7); align-items: center; justify-content: center;
+}
+#saveAsModal.open { display: flex; }
+.saveas-box {
+  background: white; border-radius: 16px; padding: 28px 24px;
+  max-width: 420px; width: 92%; text-align: center; position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.saveas-box h2 { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:var(--blue); margin-bottom:8px; }
+.saveas-box p { font-size:.83rem; color:var(--gray); margin-bottom:16px; }
+.saveas-box input { margin-bottom:14px; }
+.saveas-btns { display:flex; gap:9px; justify-content:center; }
+.saveas-btn-ok { background:var(--blue); color:white; border:none; border-radius:10px; padding:10px 22px; font-weight:700; cursor:pointer; font-size:.9rem; }
+.saveas-btn-cancel { background:#eee; color:var(--ink); border:none; border-radius:10px; padding:10px 22px; font-weight:700; cursor:pointer; font-size:.9rem; }
+
+/* Print */
+@media print {
+  header, .progress-wrap, .step-nav, .btn-row, .step-card:not(.active) { display:none!important; }
+  .step-card.active { display:block!important; }
+  body { background:white; }
+}
+@media(max-width:600px){.hdr-logo{font-size:1.25rem}.step-num{font-size:2.4rem}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div style="flex:1">
+    <div class="hdr-logo">HIDA <span>Oral Bac</span></div>
+    <div style="font-size:.7rem;color:#aaa;margin-top:1px">Préparation du Portfolio · Terminale Spécialité</div>
+  </div>
+  <div class="hdr-badge">Note /20 · Coeff. 16</div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+    <div class="hdr-save" id="saveIndicator">
+      <span id="saveIcon">💾</span><span id="saveText">Non sauvegardé</span>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:3px">
+      <button class="hdr-btn-saveas" onclick="openSaveAs()">💾 Sauvegarder sous…</button>
+      <button class="hdr-btn-clear" onclick="clearSave()">🗑️ Effacer</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     APP PRÉPARATION
+══════════════════════════════════════ -->
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">Étape 1/5</div>
+</div>
+<div class="step-nav" id="stepNav"></div>
+
+<main>
+
+  <!-- ═══ ÉTAPE 1 — PORTFOLIO ═══ -->
+  <div class="step-card active" id="step1">
+    <div class="step-header">
+      <div class="step-num">01</div>
+      <div class="step-title">
+        <h2>Mon Portfolio & Ma Problématique</h2>
+        <p>La base de tout — le jury t'évalue d'abord sur ta capacité à formuler une vraie question.</p>
+      </div>
+      <div class="step-icon">📁</div>
+    </div>
+
+    <div class="tip"><strong>Ce que regarde le jury en premier :</strong> ta capacité à formuler une problématique claire et ouverte. Ce n'est pas un titre — c'est une vraie question à laquelle ton portfolio répond.</div>
+
+    <div class="field-group">
+      <label>Thématique du programme choisie <span class="req">*</span></label>
+      <select id="thematique">
+        <option value="">— Sélectionne ta thématique —</option>
+        <optgroup label="Questions limitatives 2024-2025 / 2025-2026 (BO n°1, 4 janv. 2024)">
+          <option value="Un artiste en son temps : Eugène Viollet-le-Duc (1814-1879)">Un artiste en son temps : Eugène Viollet-le-Duc (1814-1879)</option>
+          <option value="Arts, ville, politique et société : Paris, capitale des arts, première moitié du XXe siècle">Arts, ville, politique et société : Paris, capitale des arts, première moitié du XXe siècle</option>
+          <option value="Objets et enjeux de l'histoire des arts : femmes, féminité, féminisme">Objets et enjeux de l'histoire des arts : femmes, féminité, féminisme</option>
+        </optgroup>
+        <option value="Autre (préciser ci-dessous)">Autre (préciser ci-dessous)</option>
+      </select>
+    </div>
+
+    <div class="field-group" id="themeAutreWrap" style="display:none">
+      <label>Préciser la thématique</label>
+      <input type="text" id="themeAutre" placeholder="Ta thématique personnalisée…">
+    </div>
+
+    <div class="field-group">
+      <label>Titre de mon portfolio <span class="req">*</span></label>
+      <input type="text" id="titrePortfolio" placeholder="Ex : Représentations du corps féminin : de la norme à la transgression">
+      <div class="field-hint">Un titre accrocheur, différent de ta problématique — ne le relis pas mot à mot à l'oral.</div>
+    </div>
+
+    <div class="field-group">
+      <label>Ma problématique <span class="req">*</span></label>
+      <textarea id="problematique" rows="3" placeholder="Ex : En quoi les artistes du XXe siècle ont-ils utilisé la représentation du corps féminin pour questionner les normes sociales ?"></textarea>
+      <div class="field-hint">⚠️ C'est une <strong>vraie question ouverte</strong>, pas un titre. Elle doit contenir un verbe interrogatif (En quoi… / Dans quelle mesure… / Comment…).</div>
+    </div>
+
+    <div class="warn"><strong>Attention :</strong> ta problématique est le fil conducteur de TOUTES tes œuvres. Vérifie que chacune d'elles y répond vraiment.</div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goStepValidate(1,2)">Suivant — Mes Œuvres →</button>
+    </div>
+  </div>
+
+  <!-- ═══ ÉTAPE 2 — ŒUVRES ═══ -->
+  <div class="step-card" id="step2">
+    <div class="step-header">
+      <div class="step-num">02</div>
+      <div class="step-title">
+        <h2>Mes Œuvres — Cartels Normalisés</h2>
+        <p>Entre 3 et 8 œuvres. Pour chaque œuvre, mémorise le cartel complet — le jury vérifie la précision.</p>
+      </div>
+      <div class="step-icon">🖼️</div>
+    </div>
+
+    <div class="tip"><strong>Le cartel normalisé :</strong> Artiste · Titre (en italique à l'oral : "je cite") · Date · Technique · Dimensions (si pertinent) · Lieu de conservation. <br>Le jury sanctionne les cartels incomplets ou inexacts.</div>
+
+    <div id="oeuvresContainer"></div>
+    <button class="btn btn-secondary" onclick="addOeuvre()" id="addOeuvreBtn">＋ Ajouter une œuvre</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn-flashcard" onclick="openFlashCards()">🃏 Réviser — Flash Cards</button>
+      <button class="btn-fiche" onclick="openFiches()">🖼️ Fiches Mémo imprimables</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(1)">← Retour</button>
+      <button class="btn btn-primary" onclick="goStepValidate(2,3)">Suivant — Mon Plan →</button>
+    </div>
+  </div>
+
+  <!-- ═══ ÉTAPE 3 — PLAN ═══ -->
+  <div class="step-card" id="step3">
+    <div class="step-header">
+      <div class="step-num">03</div>
+      <div class="step-title">
+        <h2>Mon Plan d'Exposé (15 min)</h2>
+        <p>Structure ton intervention en 3 temps. Remplis chaque partie avec des mots-clés — tu ne liras pas à l'oral.</p>
+      </div>
+      <div class="step-icon">📋</div>
+    </div>
+
+    <div class="tip"><strong>Rappel structure :</strong> ① Entrée en matière (2–3 min) → ② Développement / analyse des œuvres (10–12 min) → ③ Synthèse / ouverture (2–3 min).</div>
+
+    <div class="plan-part">
+      <h4>① Entrée en matière <span class="time-badge">2–3 min</span></h4>
+      <div class="field-group">
+        <label>Phrase d'accroche (mots-clés uniquement)</label>
+        <textarea id="plan1accroche" rows="2" placeholder="Ex : commencer par une question rhétorique ou anecdote courte sur…"></textarea>
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <label>Formulation de ma problématique à l'oral</label>
+        <textarea id="plan1prob" rows="2" placeholder="Comment je vais l'énoncer — en une seule phrase claire…"></textarea>
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <label>Annonce du plan <span class="req">*</span></label>
+        <textarea id="plan1annonce" rows="3" placeholder="Ex : Pour répondre à cette question, j'étudierai dans un premier temps… puis… et enfin…"></textarea>
+        <div class="field-hint">💡 Annonce les 2 ou 3 grandes étapes de ton développement — reste synthétique (1 à 2 phrases).</div>
+      </div>
+    </div>
+
+    <div class="plan-part">
+      <h4>② Développement — Présentation des œuvres <span class="time-badge">10–12 min</span></h4>
+      <div class="tip" style="margin-bottom:13px">Pour chaque œuvre : <strong>① cartel</strong> → <strong>② analyse formelle</strong> → <strong>③ contextualisation</strong> → <strong>④ lien à la problématique</strong> → <strong>⑤ mise en dialogue</strong>.</div>
+      <div class="field-group">
+        <label>Ordre de présentation & logique choisie</label>
+        <textarea id="plan2ordre" rows="3" placeholder="Ex : ordre chronologique / thématique / progression d'idée ? Justifie brièvement…"></textarea>
+      </div>
+      <div id="devTableauContainer" style="margin:16px 0 4px;">
+        <div style="color:var(--gray);font-size:.83rem;font-style:italic;padding:10px 0;">⬅ Ajoute d'abord tes œuvres à l'étape 2, puis reviens ici — le tableau se génère automatiquement.</div>
+      </div>
+      <div class="field-group" style="margin-bottom:0;margin-top:13px">
+        <label>Mise en dialogue / comparaison entre œuvres</label>
+        <textarea id="plan2dialogue" rows="3" placeholder="Ex : comparer œuvre 1 et 3 sur la question du regard · contraste entre… et…"></textarea>
+      </div>
+    </div>
+
+    <div class="plan-part">
+      <h4>③ Synthèse & Ouverture <span class="time-badge">2–3 min</span></h4>
+      <div class="field-group">
+        <label>Réponse explicite à ma problématique</label>
+        <textarea id="plan3reponse" rows="2" placeholder="En une ou deux phrases : « En définitive, ces œuvres montrent que… »"></textarea>
+      </div>
+      <div class="field-group" style="margin-bottom:0">
+        <label>Ouverture (optionnel mais valorisé)</label>
+        <textarea id="plan3ouverture" rows="2" placeholder="Ex : lien avec l'actualité, une autre œuvre hors portfolio, un autre domaine artistique…"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(2)">← Retour</button>
+      <button class="btn btn-primary" onclick="goStep(4)">Suivant — Entretien →</button>
+    </div>
+  </div>
+
+  <!-- ═══ ÉTAPE 4 — ENTRETIEN ═══ -->
+  <div class="step-card" id="step4">
+    <div class="step-header">
+      <div class="step-num">04</div>
+      <div class="step-title">
+        <h2>Préparer l'Entretien (15 min)</h2>
+        <p>Le jury va creuser. Anticipe les questions difficiles — note tes réponses en mots-clés.</p>
+      </div>
+      <div class="step-icon">🎤</div>
+    </div>
+
+    <div class="tip"><strong>Rappel :</strong> Le jury peut interroger sur <em>les deux</em> portfolios (celui tiré au sort + l'autre) et sur le programme en général. Prépare tes réponses à l'avance.</div>
+
+    <div class="question-card">
+      <h4>📌 Portfolio & Problématique</h4>
+      <p>Comment as-tu construit ta problématique — quel était ton point de départ ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>📌 Portfolio & Problématique</h4>
+      <p>Quelle œuvre a été le déclencheur de ton corpus, et pourquoi ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>📌 Portfolio & Problématique</h4>
+      <p>Si tu devais réduire ton portfolio à deux œuvres, lesquelles garderais-tu et pourquoi ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>🎨 Analyse formelle</h4>
+      <p>Comment la composition oriente-t-elle le regard du spectateur ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>🎨 Analyse formelle</h4>
+      <p>Quel rôle joue la couleur (ou la lumière, le rythme, la matière) dans cette œuvre ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>📖 Contexte & programme</h4>
+      <p>Dans quel contexte de production cette œuvre a-t-elle été réalisée ? Pour quel commanditaire ou quel public ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card">
+      <h4>🔄 Mise en perspective</h4>
+      <p>Quel autre artiste traite de ce sujet ? Que gagne-t-on à rapprocher ces deux œuvres ?</p>
+      <textarea rows="2" placeholder="Mots-clés de ta réponse…"></textarea>
+    </div>
+    <div class="question-card" style="border-color:var(--red)">
+      <h4 style="color:var(--red)">⚡ Question piège</h4>
+      <p>« Je ne suis pas convaincu que ces œuvres répondent vraiment à ta problématique — que me répondriez-vous ? »</p>
+      <textarea rows="3" placeholder="Reste calme. Argumente avec des exemples précis tirés de tes œuvres…"></textarea>
+    </div>
+    <div class="question-card" style="border-color:var(--orange)">
+      <h4 style="color:var(--orange)">⚡ Question piège</h4>
+      <p>« Que retenez-vous de votre cursus en Histoire des Arts ces deux années ? »</p>
+      <textarea rows="3" placeholder="Prépare une réponse personnelle et argumentée…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(3)">← Retour</button>
+      <button class="btn btn-primary" onclick="goStep(5)">Suivant — Auto-évaluation →</button>
+    </div>
+  </div>
+
+  <!-- ═══ ÉTAPE 5 — AUTO-EVAL + MINUTEUR ═══ -->
+  <div class="step-card" id="step5">
+    <div class="step-header">
+      <div class="step-num">05</div>
+      <div class="step-title">
+        <h2>Auto-évaluation & Simulation chrono</h2>
+        <p>Évalue ta préparation selon les critères officiels du jury, puis entraîne-toi avec le minuteur.</p>
+      </div>
+      <div class="step-icon">⭐</div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;margin-bottom:11px;color:var(--blue)">Grille d'auto-évaluation (critères officiels)</h3>
+    <table class="eval-table">
+      <thead><tr><th>Critère officiel du jury</th><th>Mon niveau</th></tr></thead>
+      <tbody id="evalTableBody">
+        <tr><td>Maîtrise du programme et des questions limitatives</td><td><div class="stars" data-id="0"><span class="star" onclick="setStar(this,0,1)">★</span><span class="star" onclick="setStar(this,0,2)">★</span><span class="star" onclick="setStar(this,0,3)">★</span></div></td></tr>
+        <tr><td>Précision des cartels (auteur, titre, date, technique, lieu)</td><td><div class="stars" data-id="1"><span class="star" onclick="setStar(this,1,1)">★</span><span class="star" onclick="setStar(this,1,2)">★</span><span class="star" onclick="setStar(this,1,3)">★</span></div></td></tr>
+        <tr><td>Vocabulaire technique propre au domaine artistique</td><td><div class="stars" data-id="2"><span class="star" onclick="setStar(this,2,1)">★</span><span class="star" onclick="setStar(this,2,2)">★</span><span class="star" onclick="setStar(this,2,3)">★</span></div></td></tr>
+        <tr><td>Structuration de l'exposé (intro · développement · ouverture)</td><td><div class="stars" data-id="3"><span class="star" onclick="setStar(this,3,1)">★</span><span class="star" onclick="setStar(this,3,2)">★</span><span class="star" onclick="setStar(this,3,3)">★</span></div></td></tr>
+        <tr><td>Distance critique — pas de lecture de notes, regard sur les images</td><td><div class="stars" data-id="4"><span class="star" onclick="setStar(this,4,1)">★</span><span class="star" onclick="setStar(this,4,2)">★</span><span class="star" onclick="setStar(this,4,3)">★</span></div></td></tr>
+        <tr><td>Mise en perspective des œuvres entre elles</td><td><div class="stars" data-id="5"><span class="star" onclick="setStar(this,5,1)">★</span><span class="star" onclick="setStar(this,5,2)">★</span><span class="star" onclick="setStar(this,5,3)">★</span></div></td></tr>
+        <tr><td>Réponse argumentée à la problématique</td><td><div class="stars" data-id="6"><span class="star" onclick="setStar(this,6,1)">★</span><span class="star" onclick="setStar(this,6,2)">★</span><span class="star" onclick="setStar(this,6,3)">★</span></div></td></tr>
+        <tr><td>Aisance à l'oral et gestion du stress</td><td><div class="stars" data-id="7"><span class="star" onclick="setStar(this,7,1)">★</span><span class="star" onclick="setStar(this,7,2)">★</span><span class="star" onclick="setStar(this,7,3)">★</span></div></td></tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:28px;">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;margin-bottom:11px;color:var(--blue)">⏱ Minuteur d'entraînement</h3>
+      <div class="warn">Entraîne-toi à voix haute — le jury attend fluidité et maîtrise sans notes.</div>
+      <div class="timer-display" id="timerDisplay">15:00</div>
+      <div class="timer-label" id="timerLabel">Exposé (15 min) — sans notes</div>
+      <div class="timer-btns">
+        <button class="btn btn-primary" onclick="startTimer()">▶ Démarrer</button>
+        <button class="btn btn-secondary" onclick="pauseTimer()">⏸ Pause</button>
+        <button class="btn btn-secondary" onclick="resetTimer(15,'Exposé (15 min) — sans notes')">↩ 15 min</button>
+        <button class="btn btn-secondary" onclick="resetTimer(5,'Question flash (5 min)')">↩ 5 min</button>
+      </div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Je présente mon cartel sans lire mes notes.</li>
+        <li><input type="checkbox"> J'utilise les termes du vocabulaire artistique.</li>
+        <li><input type="checkbox"> Je garde les yeux sur les œuvres, pas sur mes fiches.</li>
+        <li><input type="checkbox"> Je réponds clairement à ma problématique en conclusion.</li>
+        <li><input type="checkbox"> Je gère le temps : ni trop court, ni trop long.</li>
+      </ul>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(4)">← Retour</button>
+      <button class="btn btn-primary" onclick="goStep(6)">Suivant — Récapitulatif →</button>
+    </div>
+  </div>
+
+  <!-- ═══ ÉTAPE 6 — RÉCAP ═══ -->
+  <div class="step-card" id="step6">
+    <div class="step-header">
+      <div class="step-num">06</div>
+      <div class="step-title">
+        <h2>Récapitulatif de ta Préparation</h2>
+        <p>Voici tout ton dossier. Vérifie, imprime, ou sauvegarde sous un nouveau nom.</p>
+      </div>
+      <div class="step-icon">✅</div>
+    </div>
+
+    <div id="recapContent"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(5)">← Retour</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+      <button class="btn btn-saveas" onclick="openSaveAs()">💾 Sauvegarder sous…</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FLASH CARDS MODAL ══ -->
+<div id="flashcardModal">
+  <div class="fc-box">
+    <button class="fc-close" onclick="closeFlashCards()">✕</button>
+    <div class="fc-progress" id="fcProgress">Carte 1 / 1</div>
+    <div class="fc-card" id="fcCard" onclick="flipCard()">
+      <div class="fc-oeuvre" id="fcOeuvre"></div>
+      <div class="fc-front" id="fcFront">Chargement…</div>
+      <div class="fc-back" id="fcBack"></div>
+    </div>
+    <div class="fc-hint" id="fcHint">👆 Clique sur la carte pour révéler la réponse</div>
+    <div class="fc-btns" id="fcBtns" style="display:none">
+      <button class="fc-btn-ok" onclick="fcAnswer(true)">✅ Je savais</button>
+      <button class="fc-btn-nok" onclick="fcAnswer(false)">❌ À revoir</button>
+    </div>
+    <button class="fc-btn-flip" id="fcFlipBtn" onclick="flipCard()">Retourner la carte</button>
+    <div class="fc-score" id="fcScore"></div>
+  </div>
+</div>
+
+<!-- ══ FICHES MEMO MODAL ══ -->
+<div id="ficheModal">
+  <div class="fiche-box">
+    <button class="fiche-close" onclick="closeFiches()">✕</button>
+    <div class="fiche-title">🖼️ Fiches Mémo — Toutes les Œuvres</div>
+    <div class="fiche-tabs" id="ficheTabs"></div>
+    <div id="fichePages"></div>
+    <button class="fiche-print-btn" onclick="printFiches()">🖨️ Imprimer toutes les fiches</button>
+  </div>
+</div>
+
+<!-- ══ SAUVEGARDER SOUS MODAL ══ -->
+<div id="saveAsModal">
+  <div class="saveas-box">
+    <h2>💾 Sauvegarder sous…</h2>
+    <p>Donne un nom à ton fichier pour le télécharger sur ton ordinateur.</p>
+    <input type="text" id="saveAsInput" placeholder="Ex : Portfolio_Marie_Durand_HIDA" value="">
+    <div class="saveas-btns">
+      <button class="saveas-btn-cancel" onclick="closeSaveAs()">Annuler</button>
+      <button class="saveas-btn-ok" onclick="doSaveAs()">📥 Télécharger</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ════════════════════════════════════════
+// GLOBALS
+// ════════════════════════════════════════
+const TOTAL_STEPS = 6;
+let currentStep = 1;
+let oeuvreCount = 0;
+let prepTimerSeconds = 15 * 60;
+let prepTimerRunning = false;
+let prepTimerInterval = null;
+
+// ════════════════════════════════════════
+// STEP NAV
+// ════════════════════════════════════════
+function buildStepNav() {
+  const nav = document.getElementById('stepNav');
+  const labels = ['Portfolio','Mes Œuvres','Mon Plan','Entretien','Auto-éval','Récap'];
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    d.id = 'dot' + i;
+    d.title = labels[i-1];
+    d.innerHTML = '<span class="dot-num">' + i + '</span>' + labels[i-1];
+    d.onclick = () => goStep(i);
+    nav.appendChild(d);
+  }
+}
+
+function goStep(n) {
+  if (currentStep === 3) {
+    window._savedDevTableau = window._savedDevTableau || {};
+    document.querySelectorAll('textarea[data-devkey]').forEach(ta => {
+      window._savedDevTableau[ta.dataset.devkey] = ta.value;
+    });
+  }
+  document.getElementById('step' + currentStep).classList.remove('active');
+  document.getElementById('dot' + currentStep).classList.remove('active');
+  document.getElementById('dot' + currentStep).classList.add('done');
+  currentStep = n;
+  document.getElementById('step' + currentStep).classList.add('active');
+  document.getElementById('dot' + currentStep).classList.remove('done');
+  document.getElementById('dot' + currentStep).classList.add('active');
+  const pct = Math.round(((n-1)/(TOTAL_STEPS-1))*100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = 'Étape ' + n + '/' + TOTAL_STEPS;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 3) buildDevTableau();
+  if (n === 6) buildRecap();
+  if (n === 5) {
+    prepTimerSeconds = 15 * 60;
+    prepTimerRunning = false;
+    clearInterval(prepTimerInterval);
+    updateTimerDisplay();
+  }
+}
+
+function goStepValidate(from, to) {
+  goStep(to);
+}
+
+// ════════════════════════════════════════
+// OEUVRES
+// ════════════════════════════════════════
+document.getElementById('thematique').addEventListener('change', function() {
+  document.getElementById('themeAutreWrap').style.display = this.value === 'Autre (préciser ci-dessous)' ? 'block' : 'none';
+});
+
+function addOeuvre() {
+  if (oeuvreCount >= 8) return;
+  oeuvreCount++;
+  const container = document.getElementById('oeuvresContainer');
+  const div = document.createElement('div');
+  div.className = 'oeuvre-card';
+  div.id = 'oeuvre' + oeuvreCount;
+  div.innerHTML = `
+    <div class="oeuvre-num"><span>${oeuvreCount}</span> Œuvre ${oeuvreCount}</div>
+    <div class="oeuvre-grid">
+      <div class="field-group"><label>Artiste / Auteur·e</label><input type="text" placeholder="Nom, Prénom"></div>
+      <div class="field-group"><label>Titre de l'œuvre</label><input type="text" placeholder="Titre (en italique à l'oral)"></div>
+      <div class="field-group"><label>Date</label><input type="text" placeholder="Ex : 1907 ou vers 1880"></div>
+      <div class="field-group"><label>Technique</label><input type="text" placeholder="Ex : huile sur toile"></div>
+      <div class="field-group"><label>Dimensions (si pertinent)</label><input type="text" placeholder="Ex : 243 × 233 cm"></div>
+      <div class="field-group"><label>Lieu de conservation</label><input type="text" placeholder="Ex : Musée Picasso, Paris"></div>
+      <div class="field-group full" style="margin-top:8px">
+        <label>Vocabulaire artistique à mobiliser pour cette œuvre</label>
+        <div class="vocab-tags">
+          ${['composition','perspective','symétrie / asymétrie','cadrage','diagonale','contraste','clair-obscur','palette chromatique','matière / texture','format','monochrome','symbolique','allégorie','métaphore visuelle','subversion','déconstruction','réappropriation','regard / gaze','norme / transgression','avant-garde','installation','performance','sculpture / ronde-bosse','photographie argentique','lithographie','gravure','collage'].map(t => `<span class="vtag" onclick="toggleTag(this)">${t}</span>`).join('')}
+        </div>
+        <div class="vocab-input-wrap" style="margin-top:7px">
+          <input type="text" class="oeuvre-vocab-custom-input" placeholder="Ajouter un terme…">
+          <button type="button" onclick="addOeuvreVocab(this)">＋</button>
+        </div>
+      </div>
+    </div>`;
+  container.appendChild(div);
+  if (oeuvreCount >= 8) document.getElementById('addOeuvreBtn').style.display = 'none';
+}
+
+function addOeuvreVocab(btn) {
+  const input = btn.previousElementSibling;
+  const val = input.value.trim();
+  if (!val) return;
+  const tags = btn.parentElement.previousElementSibling;
+  const tag = document.createElement('span');
+  tag.className = 'vtag selected';
+  tag.textContent = val;
+  tag.onclick = () => toggleTag(tag);
+  tags.appendChild(tag);
+  input.value = '';
+}
+
+function toggleTag(el) { el.classList.toggle('selected'); }
+
+function setStar(el, rowId, val) {
+  const starsDiv = el.parentElement;
+  const stars = starsDiv.querySelectorAll('.star');
+  stars.forEach((s, i) => s.classList.toggle('lit', i < val));
+}
+
+// ════════════════════════════════════════
+// DEV TABLEAU
+// ════════════════════════════════════════
+function buildDevTableau() {
+  const container = document.getElementById('devTableauContainer');
+  container.innerHTML = '';
+  if (oeuvreCount === 0) {
+    container.innerHTML = '<div style="color:var(--gray);font-size:.83rem;font-style:italic;padding:10px 0;">⬅ Ajoute d\'abord tes œuvres à l\'étape 2.</div>';
+    return;
+  }
+  const rows = [
+    { key:'cartel', label:'Cartel à mémoriser', amorce:'Artiste, titre, date, technique, lieu exactement.' },
+    { key:'analyse', label:'Analyse formelle', amorce:'Composition, couleur, lumière, ligne, matière…' },
+    { key:'contexte', label:'Contexte de création', amorce:'Époque, courant, commanditaire, réception…' },
+    { key:'lien', label:'Lien à la problématique', amorce:'En quoi cette œuvre répond-elle à ta question ?' },
+    { key:'dialogue', label:'Mise en dialogue', amorce:'Avec quelle autre œuvre ? Que gagne-t-on ?' },
+    { key:'vocab', label:'Vocabulaire clé', amorce:'3 à 5 termes techniques à placer absolument.' },
+  ];
+  const devClass = 'dev-prob-row';
+
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = card.querySelectorAll('input[type=text]');
+    const vals = Array.from(inputs).map(el => el.value || '—');
+    const cartelShort = `${vals[0]} · ${vals[1]} (${vals[2]})`;
+
+    let rowsHTML = '';
+    rows.forEach((r, ri) => {
+      const isProb = ri === 3;
+      rowsHTML += `<tr${isProb ? ` class="${devClass}"` : ''}>
+        <td class="dev-label">${r.label}<span class="dev-amorce">${r.amorce}</span></td>
+        <td><textarea data-devkey="oe${i}_${r.key}" placeholder="${r.amorce}"></textarea></td>
+      </tr>`;
+    });
+    const block = document.createElement('div');
+    block.className = 'dev-oeuvre-block';
+    block.innerHTML = `<div class="dev-oeuvre-header">ŒUVRE ${i} <span class="dev-cartel">${cartelShort}</span></div><table class="dev-table">${rowsHTML}</table>`;
+    container.appendChild(block);
+  }
+
+  if (window._savedDevTableau) {
+    document.querySelectorAll('textarea[data-devkey]').forEach(ta => {
+      if (window._savedDevTableau[ta.dataset.devkey]) ta.value = window._savedDevTableau[ta.dataset.devkey];
+    });
+  }
+}
+
+// ════════════════════════════════════════
+// RECAP
+// ════════════════════════════════════════
+function buildRecap() {
+  const theme = document.getElementById('thematique').value || '—';
+  const titre = document.getElementById('titrePortfolio').value || '—';
+  const prob = document.getElementById('problematique').value || '—';
+
+  let oeuvresHTML = '';
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = card.querySelectorAll('input[type=text]');
+    const vals = Array.from(inputs).map(el => el.value || '—');
+    const selectedVocab = Array.from(card.querySelectorAll('.vtag.selected')).map(t => t.textContent);
+    const vocabStr = selectedVocab.length ? selectedVocab.join(' · ') : '—';
+    oeuvresHTML += `<div class="recap-row"><div class="rl">Œuvre ${i}</div><div class="rv"><strong>${vals[0]}</strong>, <em>${vals[1]}</em>, ${vals[2]} · ${vals[3]}${vals[4] && vals[4] !== '—' ? ' · ' + vals[4] : ''} · ${vals[5]}</div></div>`;
+    oeuvresHTML += `<div class="recap-row"><div class="rl" style="color:var(--orange)">Vocab ${i}</div><div class="rv" style="font-size:.79rem">${vocabStr}</div></div>`;
+  }
+
+  const plan1a = document.getElementById('plan1accroche').value || '—';
+  const plan1p = document.getElementById('plan1prob').value || '—';
+  const plan1an = document.getElementById('plan1annonce').value || '—';
+  const plan2o = document.getElementById('plan2ordre').value || '—';
+  const plan2d = document.getElementById('plan2dialogue').value || '—';
+  const plan3r = document.getElementById('plan3reponse').value || '—';
+  const plan3ou = document.getElementById('plan3ouverture').value || '—';
+
+  document.getElementById('recapContent').innerHTML = `
+    <div class="recap-block">
+      <h3>📁 Portfolio</h3>
+      <div class="recap-row"><div class="rl">Thématique</div><div class="rv">${theme}</div></div>
+      <div class="recap-row"><div class="rl">Titre</div><div class="rv"><strong>${titre}</strong></div></div>
+      <div class="recap-row"><div class="rl">Problématique</div><div class="rv"><em>${prob}</em></div></div>
+    </div>
+    <div class="recap-block">
+      <h3>🖼️ Cartels des Œuvres</h3>
+      ${oeuvresHTML || '<div class="recap-row"><div class="rv">Aucune œuvre saisie</div></div>'}
+    </div>
+    <div class="recap-block">
+      <h3>📋 Plan de l'Exposé</h3>
+      <div class="recap-row"><div class="rl">① Accroche</div><div class="rv">${plan1a}</div></div>
+      <div class="recap-row"><div class="rl">① Problématique</div><div class="rv">${plan1p}</div></div>
+      <div class="recap-row"><div class="rl">① Annonce du plan</div><div class="rv" style="white-space:pre-line">${plan1an}</div></div>
+      <div class="recap-row"><div class="rl">② Ordre des œuvres</div><div class="rv" style="white-space:pre-line">${plan2o}</div></div>
+      <div class="recap-row"><div class="rl">② Dialogue/Comparaison</div><div class="rv">${plan2d}</div></div>
+      <div class="recap-row"><div class="rl">③ Réponse à la prob.</div><div class="rv">${plan3r}</div></div>
+      <div class="recap-row"><div class="rl">③ Ouverture</div><div class="rv">${plan3ou}</div></div>
+    </div>
+    <div style="background:var(--gold);border-radius:14px;padding:14px;text-align:center;margin-top:6px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--ink)">RAPPEL ORAL — SANS NOTES · 30 MIN · /20 · COEFF. 16</div>
+      <div style="font-size:.82rem;color:#555;margin-top:3px">Partie 1 : Exposé 15 min · Partie 2 : Entretien 15 min</div>
+    </div>`;
+}
+
+// ════════════════════════════════════════
+// TIMER
+// ════════════════════════════════════════
+function updateTimerDisplay() {
+  const m = Math.floor(prepTimerSeconds / 60);
+  const s = prepTimerSeconds % 60;
+  document.getElementById('timerDisplay').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  document.getElementById('timerDisplay').style.color = prepTimerSeconds < 60 ? '#e74c3c' : (prepTimerSeconds < 180 ? '#f46a1f' : 'var(--ink)');
+}
+function startTimer() {
+  if (prepTimerRunning) return;
+  prepTimerRunning = true;
+  prepTimerInterval = setInterval(() => {
+    if (prepTimerSeconds <= 0) { clearInterval(prepTimerInterval); prepTimerRunning = false; document.getElementById('timerDisplay').textContent = 'TEMPS !'; return; }
+    prepTimerSeconds--;
+    updateTimerDisplay();
+  }, 1000);
+}
+function pauseTimer() { clearInterval(prepTimerInterval); prepTimerRunning = false; }
+function resetTimer(minutes, label) {
+  pauseTimer();
+  prepTimerSeconds = minutes * 60;
+  document.getElementById('timerLabel').textContent = label;
+  updateTimerDisplay();
+}
+
+// ════════════════════════════════════════
+// SAVE / RESTORE (localStorage)
+// ════════════════════════════════════════
+const SAVE_KEY = 'hida_prep_v1';
+let saveTimeout = null;
+
+function scheduleSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(saveAll, 900);
+  document.getElementById('saveText').textContent = 'Modification…';
+  document.getElementById('saveIcon').textContent = '✏️';
+}
+
+function saveAll() {
+  const data = {};
+  data.thematique = document.getElementById('thematique').value;
+  data.themeAutre = document.getElementById('themeAutre').value;
+  data.titrePortfolio = document.getElementById('titrePortfolio').value;
+  data.problematique = document.getElementById('problematique').value;
+
+  data.oeuvreCount = oeuvreCount;
+  data.oeuvres = [];
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = Array.from(card.querySelectorAll('input[type=text]')).map(el => el.value);
+    const selectedVocab = Array.from(card.querySelectorAll('.vtag.selected')).map(t => t.textContent);
+    data.oeuvres.push({ inputs, selectedVocab });
+  }
+
+  ['plan1accroche','plan1prob','plan1annonce','plan2ordre','plan2dialogue','plan3reponse','plan3ouverture'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+
+  data.devTableau = {};
+  document.querySelectorAll('textarea[data-devkey]').forEach(ta => {
+    data.devTableau[ta.dataset.devkey] = ta.value;
+  });
+
+  const step4El = document.getElementById('step4');
+  if (step4El) data.entretien = Array.from(step4El.querySelectorAll('textarea')).map(t => t.value);
+
+  const step5El = document.getElementById('step5');
+  if (step5El) {
+    data.evalStars = Array.from(step5El.querySelectorAll('.stars')).map(row =>
+      Array.from(row.querySelectorAll('.star')).filter(s => s.classList.contains('lit')).length
+    );
+  }
+
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch(e) {}
+
+  const now = new Date();
+  const hhmm = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('saveText').textContent = 'Sauvegardé à ' + hhmm;
+  document.getElementById('saveIcon').textContent = '✅';
+}
+
+function restoreAll() {
+  let raw;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch(e) { return; }
+  if (!raw) return;
+  let data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+
+  if (data.thematique) {
+    document.getElementById('thematique').value = data.thematique;
+    document.getElementById('themeAutreWrap').style.display = data.thematique === 'Autre (préciser ci-dessous)' ? 'block' : 'none';
+  }
+  if (data.themeAutre) document.getElementById('themeAutre').value = data.themeAutre;
+  if (data.titrePortfolio) document.getElementById('titrePortfolio').value = data.titrePortfolio;
+  if (data.problematique) document.getElementById('problematique').value = data.problematique;
+
+  if (data.oeuvreCount && data.oeuvres) {
+    document.getElementById('oeuvresContainer').innerHTML = '';
+    oeuvreCount = 0;
+    document.getElementById('addOeuvreBtn').style.display = '';
+    data.oeuvres.forEach((oe, idx) => {
+      addOeuvre();
+      const card = document.getElementById('oeuvre' + (idx+1));
+      if (!card) return;
+      const inputs = card.querySelectorAll('input[type=text]');
+      oe.inputs.forEach((val, i) => { if (inputs[i]) inputs[i].value = val; });
+      const tags = card.querySelectorAll('.vtag');
+      tags.forEach(tag => { if (oe.selectedVocab.includes(tag.textContent)) tag.classList.add('selected'); });
+    });
+  }
+
+  ['plan1accroche','plan1prob','plan1annonce','plan2ordre','plan2dialogue','plan3reponse','plan3ouverture'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && data[id]) el.value = data[id];
+  });
+
+  if (data.entretien) {
+    const entretienEl = document.getElementById('step4');
+    if (entretienEl) {
+      const tas = entretienEl.querySelectorAll('textarea');
+      data.entretien.forEach((val, i) => { if (tas[i]) tas[i].value = val; });
+    }
+  }
+
+  if (data.evalStars) {
+    const step5El = document.getElementById('step5');
+    if (step5El) {
+      const rows = step5El.querySelectorAll('.stars');
+      data.evalStars.forEach((count, i) => {
+        if (!rows[i]) return;
+        rows[i].querySelectorAll('.star').forEach((s,j) => s.classList.toggle('lit', j < count));
+      });
+    }
+  }
+
+  if (data.devTableau) window._savedDevTableau = data.devTableau;
+
+  const now = new Date();
+  const hhmm = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('saveText').textContent = 'Restauré à ' + hhmm;
+  document.getElementById('saveIcon').textContent = '✅';
+}
+
+function clearSave() {
+  if (!confirm('Effacer toutes tes données ? Cette action est irréversible.')) return;
+  try { localStorage.removeItem(SAVE_KEY); } catch(e) {}
+  window._savedDevTableau = {};
+  location.reload();
+}
+
+document.addEventListener('input', scheduleSave);
+document.addEventListener('change', scheduleSave);
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('vtag') || e.target.classList.contains('star')) scheduleSave();
+});
+
+// ════════════════════════════════════════
+// SAUVEGARDER SOUS — TÉLÉCHARGEMENT HTML
+// ════════════════════════════════════════
+function openSaveAs() {
+  // Pré-remplir avec le titre du portfolio ou un nom par défaut
+  const titre = document.getElementById('titrePortfolio').value.trim();
+  const suggestion = titre
+    ? titre.replace(/[^a-zA-Z0-9À-ÿ\s\-]/g, '').replace(/\s+/g, '_').substring(0, 40)
+    : 'Mon_Portfolio_HIDA';
+  document.getElementById('saveAsInput').value = suggestion;
+  document.getElementById('saveAsModal').classList.add('open');
+  setTimeout(() => document.getElementById('saveAsInput').select(), 100);
+}
+
+function closeSaveAs() {
+  document.getElementById('saveAsModal').classList.remove('open');
+}
+
+function doSaveAs() {
+  // D'abord sauvegarder les données actuelles dans localStorage
+  saveAll();
+
+  let filename = document.getElementById('saveAsInput').value.trim();
+  if (!filename) filename = 'Portfolio_HIDA';
+  // Nettoyer le nom de fichier
+  filename = filename.replace(/[<>:"/\\|?*]/g, '_');
+  if (!filename.toLowerCase().endsWith('.html')) filename += '.html';
+
+  // Générer le HTML avec les données injectées
+  const data = {};
+  data.thematique = document.getElementById('thematique').value;
+  data.themeAutre = document.getElementById('themeAutre').value;
+  data.titrePortfolio = document.getElementById('titrePortfolio').value;
+  data.problematique = document.getElementById('problematique').value;
+  data.oeuvreCount = oeuvreCount;
+  data.oeuvres = [];
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = Array.from(card.querySelectorAll('input[type=text]')).map(el => el.value);
+    const selectedVocab = Array.from(card.querySelectorAll('.vtag.selected')).map(t => t.textContent);
+    data.oeuvres.push({ inputs, selectedVocab });
+  }
+  ['plan1accroche','plan1prob','plan1annonce','plan2ordre','plan2dialogue','plan3reponse','plan3ouverture'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  data.devTableau = {};
+  document.querySelectorAll('textarea[data-devkey]').forEach(ta => {
+    data.devTableau[ta.dataset.devkey] = ta.value;
+  });
+  const step4El = document.getElementById('step4');
+  if (step4El) data.entretien = Array.from(step4El.querySelectorAll('textarea')).map(t => t.value);
+  const step5El = document.getElementById('step5');
+  if (step5El) {
+    data.evalStars = Array.from(step5El.querySelectorAll('.stars')).map(row =>
+      Array.from(row.querySelectorAll('.star')).filter(s => s.classList.contains('lit')).length
+    );
+  }
+
+  // Cloner le HTML de la page et injecter les données
+  const html = document.documentElement.outerHTML;
+  // Injecter un script de restauration automatique en tête
+  const injectedScript = `<script>
+window._PRELOADED_DATA = ${JSON.stringify(data)};
+<\/script>`;
+  const finalHtml = html.replace('</head>', injectedScript + '</head>');
+
+  const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  closeSaveAs();
+}
+
+// ════════════════════════════════════════
+// FLASH CARDS
+// ════════════════════════════════════════
+let fcCards = [];
+let fcIndex = 0;
+let fcFlipped = false;
+let fcScore = { ok: 0, nok: 0 };
+
+function buildFlashCards() {
+  fcCards = [];
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = card.querySelectorAll('input[type=text]');
+    const vals = Array.from(inputs).map(el => el.value.trim());
+    const [artiste, titre, date, technique, dim, lieu] = vals;
+    const cartelFull = [artiste, titre, date, technique, dim, lieu].filter(v => v && v !== '—').join(' · ');
+    const vocab = Array.from(card.querySelectorAll('.vtag.selected')).map(t => t.textContent);
+
+    if (artiste) {
+      fcCards.push({ oeuvre: `Œuvre ${i}`, front: `Cite le cartel complet de l'œuvre de ${artiste || '?'} intitulée "${titre || '?'}"`, back: cartelFull || '(cartel non rempli)' });
+    }
+    if (vocab.length) {
+      fcCards.push({ oeuvre: `Œuvre ${i} — Vocabulaire`, front: `Quels termes techniques as-tu prévu de mobiliser pour "${titre || 'cette œuvre'}" ?`, back: vocab.join(' · ') });
+    }
+    const probEl = document.querySelector(`textarea[data-devkey="oe${i}_lien"]`);
+    if (probEl && probEl.value.trim()) {
+      fcCards.push({ oeuvre: `Œuvre ${i} — Problématique`, front: `Comment "${titre || 'cette œuvre'}" répond-elle à ta problématique ?`, back: probEl.value.trim() });
+    }
+    const analyseEl = document.querySelector(`textarea[data-devkey="oe${i}_analyse"]`);
+    if (analyseEl && analyseEl.value.trim()) {
+      fcCards.push({ oeuvre: `Œuvre ${i} — Analyse`, front: `Quels éléments formels vas-tu analyser pour "${titre || 'cette œuvre'}" ?`, back: analyseEl.value.trim() });
+    }
+  }
+  for (let i = fcCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcCards[i], fcCards[j]] = [fcCards[j], fcCards[i]];
+  }
+}
+
+function openFlashCards() {
+  buildFlashCards();
+  if (fcCards.length === 0) { alert('Remplis d\'abord tes œuvres (cartels et vocabulaire) à l\'étape 2 et ton plan à l\'étape 3 !'); return; }
+  fcIndex = 0; fcScore = { ok: 0, nok: 0 };
+  document.getElementById('flashcardModal').classList.add('open');
+  renderFC();
+}
+
+function closeFlashCards() {
+  document.getElementById('flashcardModal').classList.remove('open');
+}
+
+function renderFC() {
+  if (fcIndex >= fcCards.length) {
+    document.getElementById('fcCard').innerHTML = `<div class="fc-front" style="display:block">🎉 Terminé !<br><br>✅ ${fcScore.ok} sus · ❌ ${fcScore.nok} à revoir</div>`;
+    document.getElementById('fcBtns').style.display = 'none';
+    document.getElementById('fcFlipBtn').style.display = 'none';
+    document.getElementById('fcHint').textContent = fcScore.nok > 0 ? 'Recommence pour retravailler les cartes manquées !' : 'Bravo — tu maîtrises toutes tes cartes !';
+    document.getElementById('fcProgress').textContent = 'Terminé !';
+    document.getElementById('fcScore').textContent = '';
+    return;
+  }
+  const fc = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcOeuvre').textContent = fc.oeuvre;
+  document.getElementById('fcFront').textContent = fc.front;
+  document.getElementById('fcBack').textContent = fc.back;
+  document.getElementById('fcProgress').textContent = `Carte ${fcIndex + 1} / ${fcCards.length}`;
+  document.getElementById('fcBtns').style.display = 'none';
+  document.getElementById('fcFlipBtn').style.display = 'inline-block';
+  document.getElementById('fcHint').textContent = '👆 Clique sur la carte pour révéler la réponse';
+  document.getElementById('fcScore').textContent = `✅ ${fcScore.ok}  ❌ ${fcScore.nok}`;
+}
+
+function flipCard() {
+  if (fcFlipped) return;
+  fcFlipped = true;
+  document.getElementById('fcCard').classList.add('flipped');
+  document.getElementById('fcBtns').style.display = 'flex';
+  document.getElementById('fcFlipBtn').style.display = 'none';
+  document.getElementById('fcHint').textContent = 'Est-ce que tu savais ?';
+}
+
+function fcAnswer(knew) {
+  if (knew) fcScore.ok++; else fcScore.nok++;
+  fcIndex++;
+  renderFC();
+}
+
+// ════════════════════════════════════════
+// FICHES MEMO
+// ════════════════════════════════════════
+function openFiches() {
+  if (oeuvreCount === 0) { alert('Ajoute d\'abord tes œuvres à l\'étape 2.'); return; }
+  const tabs = document.getElementById('ficheTabs');
+  const pages = document.getElementById('fichePages');
+  tabs.innerHTML = ''; pages.innerHTML = '';
+  const prob = document.getElementById('problematique').value.trim() || '—';
+
+  for (let i = 1; i <= oeuvreCount; i++) {
+    const card = document.getElementById('oeuvre' + i);
+    if (!card) continue;
+    const inputs = card.querySelectorAll('input[type=text]');
+    const vals = Array.from(inputs).map(el => el.value.trim() || '—');
+    const [artiste, titre, date, technique, dim, lieu] = vals;
+    const vocab = Array.from(card.querySelectorAll('.vtag.selected')).map(t => t.textContent).join(' · ') || '—';
+
+    const analyseEl = document.querySelector(`textarea[data-devkey="oe${i}_analyse"]`);
+    const contexteEl = document.querySelector(`textarea[data-devkey="oe${i}_contexte"]`);
+    const lienEl = document.querySelector(`textarea[data-devkey="oe${i}_lien"]`);
+    const dialogueEl = document.querySelector(`textarea[data-devkey="oe${i}_dialogue"]`);
+
+    const analyse = analyseEl ? (analyseEl.value.trim() || '—') : '—';
+    const contexte = contexteEl ? (contexteEl.value.trim() || '—') : '—';
+    const lien = lienEl ? (lienEl.value.trim() || '—') : '—';
+    const dialogue = dialogueEl ? (dialogueEl.value.trim() || '—') : '—';
+
+    const tab = document.createElement('button');
+    tab.className = 'fiche-tab' + (i === 1 ? ' active' : '');
+    tab.textContent = `Œuvre ${i}`;
+    tab.onclick = () => switchFichePage(i);
+    tabs.appendChild(tab);
+
+    const page = document.createElement('div');
+    page.className = 'fiche-page' + (i === 1 ? ' active' : '');
+    page.id = 'fichePage' + i;
+    page.innerHTML = `
+      <div class="fiche-oeuvre">
+        <h4>ŒUVRE ${i} — ${artiste} · <em>${titre}</em></h4>
+        <div class="fiche-row"><span class="fiche-label">📌 Cartel complet</span><span class="fiche-val"><strong>${artiste}</strong>, <em>${titre}</em>, ${date}, ${technique}${dim !== '—' ? ', ' + dim : ''}, ${lieu}</span></div>
+        <div class="fiche-row"><span class="fiche-label">🔍 Analyse formelle</span><span class="fiche-val">${analyse}</span></div>
+        <div class="fiche-row"><span class="fiche-label">📖 Contexte</span><span class="fiche-val">${contexte}</span></div>
+        <div class="fiche-row"><span class="fiche-label">🎯 Lien problématique</span><span class="fiche-val">${lien}</span></div>
+        <div class="fiche-row"><span class="fiche-label">🔗 Mise en dialogue</span><span class="fiche-val">${dialogue}</span></div>
+        <div class="fiche-row"><span class="fiche-label">📚 Vocabulaire clé</span><span class="fiche-val">${vocab}</span></div>
+        <div class="fiche-row" style="margin-top:10px;padding-top:8px;border-top:1px solid #eee"><span class="fiche-label" style="color:#c0392b">📝 Problématique</span><span class="fiche-val" style="font-style:italic">${prob}</span></div>
+      </div>`;
+    pages.appendChild(page);
+  }
+
+  document.getElementById('ficheModal').classList.add('open');
+}
+
+function switchFichePage(i) {
+  document.querySelectorAll('.fiche-tab').forEach((t, idx) => t.classList.toggle('active', idx + 1 === i));
+  document.querySelectorAll('.fiche-page').forEach((p, idx) => p.classList.toggle('active', idx + 1 === i));
+}
+
+function closeFiches() {
+  document.getElementById('ficheModal').classList.remove('open');
+}
+
+function printFiches() {
+  document.querySelectorAll('.fiche-page').forEach(p => p.classList.add('active'));
+  window.print();
+  document.querySelectorAll('.fiche-page').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+buildStepNav();
+addOeuvre();
+
+// Si des données pré-injectées existent (via "Sauvegarder sous"), les charger
+if (window._PRELOADED_DATA) {
+  const data = window._PRELOADED_DATA;
+  if (data.thematique) {
+    document.getElementById('thematique').value = data.thematique;
+    document.getElementById('themeAutreWrap').style.display = data.thematique === 'Autre (préciser ci-dessous)' ? 'block' : 'none';
+  }
+  if (data.themeAutre) document.getElementById('themeAutre').value = data.themeAutre;
+  if (data.titrePortfolio) document.getElementById('titrePortfolio').value = data.titrePortfolio;
+  if (data.problematique) document.getElementById('problematique').value = data.problematique;
+
+  if (data.oeuvreCount && data.oeuvres) {
+    document.getElementById('oeuvresContainer').innerHTML = '';
+    oeuvreCount = 0;
+    document.getElementById('addOeuvreBtn').style.display = '';
+    data.oeuvres.forEach((oe, idx) => {
+      addOeuvre();
+      const card = document.getElementById('oeuvre' + (idx+1));
+      if (!card) return;
+      const inputs = card.querySelectorAll('input[type=text]');
+      oe.inputs.forEach((val, i) => { if (inputs[i]) inputs[i].value = val; });
+      const tags = card.querySelectorAll('.vtag');
+      tags.forEach(tag => { if (oe.selectedVocab && oe.selectedVocab.includes(tag.textContent)) tag.classList.add('selected'); });
+    });
+  }
+
+  ['plan1accroche','plan1prob','plan1annonce','plan2ordre','plan2dialogue','plan3reponse','plan3ouverture'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && data[id]) el.value = data[id];
+  });
+
+  if (data.entretien) {
+    const entretienEl = document.getElementById('step4');
+    if (entretienEl) {
+      const tas = entretienEl.querySelectorAll('textarea');
+      data.entretien.forEach((val, i) => { if (tas[i]) tas[i].value = val; });
+    }
+  }
+
+  if (data.evalStars) {
+    const step5El = document.getElementById('step5');
+    if (step5El) {
+      const rows = step5El.querySelectorAll('.stars');
+      data.evalStars.forEach((count, i) => {
+        if (!rows[i]) return;
+        rows[i].querySelectorAll('.star').forEach((s,j) => s.classList.toggle('lit', j < count));
+      });
+    }
+  }
+
+  if (data.devTableau) window._savedDevTableau = data.devTableau;
+
+  document.getElementById('saveText').textContent = 'Chargé depuis le fichier';
+  document.getElementById('saveIcon').textContent = '📂';
+} else {
+  restoreAll();
+}
+</script>
+</body>
+</html>
